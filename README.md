@@ -1,80 +1,76 @@
 # FabulousZPatPat
 
-Аддон к PatPat с поцелуями и пятюней. Автор аддона — **ZixxyZz**. [Страница проекта](https://zixxyy.github.io/Landing/)
+Fork i mean addon of the original mod PatPat [Страница проекта]((https://zixxyy.github.io/Landing/)
+
+Author of the addon — **[ZixxyZz](https://zixxyy.github.io/Landing/)** .
 
 <img src="img/banner.webp" width="800px" alt="Banner"/>
 
+# Description
 
-# 💬 Description
-Simple in-use client side Fabric mod for patting any (living) mobs! If you have ever wanted to pet your pet, this mod is for you!
+This mod allows to make PatPat less noisy.
+Original Pat has less volume.
+Its also adding few feature what i'll describe below.
 
-<img src="img/showcase.webp" width="800px" alt="Showcase"/>
+# Features
 
-# 🔥 Custom Animations
-You can create your OWN animations, and then upload them to Modrinth or CurseForge, because they can be created by using resource packs! Read [**Wiki**](https://github.com/LopyMine/PatPat/wiki/) for more information.
+## The "Clap"
 
-Below you can see some of the custom animations that were made during the DEV period :D
+Adding a friendly clap feature.
+When you pressing Ctrl + Shift + RMB on the other player and he do the same thing.
+You are starting to filling up a bar and the more accurate you will fill the better clap tyou'll get. (tier 4 clap is loud)
+Its builded for servers so even if you have ping you can also easily get cool clap.
+(up to 180ms)
 
-<img src="img/custom_animations.webp" width="800px" alt="Showcase"/>
+## The "Kiss"
 
-# 🎮 Multiplayer Support
-Also this mod supports multiplayer, just by adding this mod at the server you can patting together with friends!
+When nobody is neaby you can come to your couple and look at her eyes. 
+Then you have to hold ";" button (next to "L").
+And you will start to fill the little bar,
+and when its filled you will kiss your partner. <3
+To kiss you need to be alone with your couple (15 blocks from other player <3).
 
-<img src="img/multiplayer_showcase.webp" width="800px" alt="Showcase"/>
+## The "other cool stuff"
 
-<img src="img/network_showcase.png" width="800px" alt="Showcase"/>
+There's changed Pat system. So when you crouch and RMB someone you want to pat.
+You will "Safely pat" so it will make no noise and cant be spammable.
+But you can also use basic pat if you want:
+To do this press "Shift + Alt + RMB"
+This is basic PatPat so if someone downloaded PatPat instead of FabulousZPatPat
+they will also see it.
 
-# ⚡ PatPat Plugin
+## The "other, other cool stuff"
 
-If you have non-Fabric server, you can install PatPat Plugin on your Bukkit/Spigot/Paper server! This Plugin just provides the **server-side** functionality of the PatPat for non-Fabric Servers. 
+This stuff means commands. If you want to decrease volume of PatPatPatPatPat
+you can type "/zpat all <0-100 numerical value of volume>
+This will increace/decreace amount of volume.
 
-For now, the PatPat Plugin should support most of the currently available server cores, such as Bukkit, Spigot, Paper and on other their forks. I recommend just to test it on your server.
+Also you can change a specific sound volume. 
+For that type instead of "all" one of this:
+1. all - The "Master sound varible"
+2. kiss - The "Kiss"
+3. clap - The "Clap"
+4. pat - basic PatPat
+5. safe - Modded PatPat who make less noise.
 
-**If you see that this plugin doesn't work at your server, please open issue about it at [**Github Issues**](https://github.com/LopyMine/PatPat-Plugin/issues) page.** Currently, in plans to add support for Velocity servers.
+Theres also we have another commands for debugging (so u need to activate cheats)
+1. practice clap - make you dont need other player to try make a clap.
+You can do it everywhere.
+To turn off type /zpat practice off
 
-# 🇺🇳 Translation <a href="https://weblate.nik51.name/engage/patpat/"><img src="https://weblate.nik51.name/widget/patpat/patpat/svg-badge.svg" alt="Translation status" /></a>
+2. /zpat preview clap (1-4) - you can get each tier of clap with command with 
+no need to fill the bar.
+   /zpat previev kiss - make you kissed so you kan check how it works,
+   so even if you are a bachelor you can be kissed by dev <3.
 
-You can help translate this mod via Weblate here: https://weblate.nik51.name/projects/patpat/
 
-I sincerely thank all translators! Lead translators will be credited in Mod Menu for each language
 
-# 📔 Open Source
+# Afterwords
 
-All code of PatPat Mod and Plugin is open source. Anyone can read and verify it!
+This mod created by [Zixxy](https://zixxyy.github.io/Landing/) for the private server playing. 
+Most likely if you see this mod you arrived from each server where i told about this mod by myself OR my tiktok video is hyped and everyone want to try it. 
+(most unlikely).
+I am truly grateful that you are reading this. The very fact that you are reading this text is what keeps me going with my projects—even if they turn out a bit strange or are created with the help of a neural network, I keep making them simply because I know that, somewhere out there, there might be someone who enjoys my work. <3
 
-| PatPat | Link |
-| ------- | ------- |
-| Mod | [**Github**](https://github.com/LopyMine/PatPat) |
-| Plugin | [**Github**](https://github.com/LopyMine/PatPat-Plugin) |
-
-## ZPat · эмоции и громкость
-
-| Бинд | Действие |
-| --- | --- |
-| Shift + ПКМ | Тихий патпат. Наведи прицел на моба или игрока и удерживай около 0,1 секунды. |
-| Shift + Alt + ПКМ | Обычный патпат. |
-| Ctrl + Shift + ПКМ | Дружеский хлопок. Оба игрока смотрят друг на друга, зажимают комбинацию почти одновременно и отпускают её, когда полоска зарядки становится зелёной. |
-| Клавиша справа от L (`;` / `Ж`) | Поцелуй. Встань не дальше одного блока от другого игрока, наведи на него прицел и удерживай клавишу 3 секунды. Заряд видно по розовой полоске и движению пустой руки. В конце персонаж взмахивает рукой и звучит поцелуй. |
-
-В настройках управления в категории PatPat можно переназначить обычный патпат, `Gentle pat`, `High five` и `Kiss`. Если `Gentle pat` или `High five` не назначены, используются комбинации из таблицы.
-
-Для сетевых эмоций установи подходящий JAR и Fabric API на оба клиента. Есть отдельные сборки для Minecraft 1.21.11 и 26.1. ProxLib уже входит в JAR, серверная установка не нужна. Зайти на сервер можно и без мода. Если сервер или античит фильтрует сообщения ProxLib, сетевые эмоции могут не появиться. [Как работает ProxLib](https://modrinth.com/project/proxlib)
-
-Команды `/zpat practice` и `/zpat preview` требуют прав оператора уровня 2. В одиночном мире для них включи команды в настройках мира. Для тренировки введи `/zpat practice clap`, затем с пустой рукой держи **Ctrl + Shift + ПКМ** и отпускай комбинацию у конца зарядки в 2,2 секунды. Напарник попадает точно в цель, а игра показывает полученный тир и твоё отклонение в миллисекундах. Режим действует до выхода из мира или команды `/zpat practice off`.
-
-Для предпросмотра обоих звуков поцелуя используй `/zpat preview kiss send 1` и `/zpat preview kiss send 2` со стороны отправителя. Замени `send` на `receive`, чтобы увидеть след и услышать тот же звук со стороны получателя. `/zpat preview clap 1` — `/zpat preview clap 4` показывают картинку и проигрывают звук выбранного тира. Ранний отпуск после начала зарядки даёт тир 1, если тайминг не попадает в окно более высокого тира. Тир 4 срабатывает, если оба отпустили кнопки в пределах 220 мс от конца зарядки и разница между их результатами не превышает 220 мс.
-
-Громкость задаётся отдельно на каждом клиенте и сохраняется между запусками. Диапазон от 0 до 100, где 0 выключает звук эмоции. Например, `/zpat all 70` меняет все четыре настройки, а `/zpat safe 25` меняет только тихий патпат. Остальные команды — `/zpat pat 100`, `/zpat kiss 60` и `/zpat clap 80`.
-
-Обычный патпат (Shift + Alt + ПКМ) виден игрокам со стандартным PatPat. Если на сервере есть PatPat или его плагин, поглаживания идут через сервер. В остальных случаях игроку со стандартным PatPat нужен включённый ProxLib для этого сервера.
-
-### Свои звуки и след поцелуя
-
-Пути ниже считаются от [папки ресурсов мода](src/main/resources/assets/patpat). Можно править исходники и пересобрать мод или повторить структуру `assets/patpat/` внутри ресурспака.
-
-- След поцелуя лежит в `textures/emotes/kiss/mark.png`. Каждый след появляется у получателя в случайном месте и под случайным углом. Несколько следов видны одновременно, и каждый держится 8,5 секунды. Чат, инвентарь и меню паузы отображаются под следами.
-- В `sounds/kiss/` лежат два OGG, из которых Minecraft случайно выбирает один при воспроизведении события `kiss/kiss`. Чтобы добавить свой, положи файл рядом и допиши его путь в массив `sounds` в [sounds.json](src/main/resources/assets/patpat/sounds.json).
-- Картинки хлопка лежат в `textures/emotes/clap/1.png` — `4.png`, звуки в `sounds/clap/1.ogg` — `4.ogg`. Тир задаёт номер файла. Картинка держится в центре экрана около 1,5 секунды. В ресурспаке добавь `"replace": true` к событию, если хочешь полностью заменить стандартный звук.
-- Для обычного патпата добавь OGG, например `sounds/pat/extra.ogg`, и допиши `"patpat:pat/extra"` в массив события `patpat`. Minecraft будет выбирать этот звук вместе с исходными.
-
-Логика тихого патпата, поцелуя и хлопка находится в отдельных папках [emote/safe](src/main/java/net/lopymine/patpat/emote/safe), [emote/kiss](src/main/java/net/lopymine/patpat/emote/kiss) и [emote/clap](src/main/java/net/lopymine/patpat/emote/clap). Пороги качества и длительность зарядки можно менять в [ClapTiming.java](src/main/java/net/lopymine/patpat/emote/clap/ClapTiming.java).
+Also if i'll make a tiktok of this project i'll insert a link inside of this readme. 
+I dont cares if no one do this.
