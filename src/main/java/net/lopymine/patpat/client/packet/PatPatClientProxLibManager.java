@@ -27,14 +27,19 @@ public class PatPatClientProxLibManager {
 			if (loggedIn) {
 				return;
 			}
-			if (PatPatClientConfig.getInstance().getProximityPacketsConfig().isProximityPacketsEnabled()) {
-				PatPatClientProxLibManager.reset();
-			}
+			PatPatClientProxLibManager.reset();
 		});
 	}
 
 	private static void reset() {
 		disabledBecauseReceivedPacketFromServer = false;
+	}
+
+	static boolean canUsePatFallback() {
+		var minecraft = Minecraft.getInstance();
+		return !disabledBecauseReceivedPacketFromServer && LoadedMods.PROX_LIB_MOD_LOADED
+				&& minecraft.getConnection() != null && minecraft.level != null
+				&& minecraft.level.players().size() > 1;
 	}
 
 	public static boolean isEnabled() {
@@ -63,7 +68,7 @@ public class PatPatClientProxLibManager {
 	}
 
 	public static void disableIfEnabledBecauseReceivedPacketFromServer() {
-		if (isEnabled()) {
+		if (isEnabled() || canUsePatFallback()) {
 			LOGGER.debug("--------------------------------------");
 			LOGGER.debug("Received pat packet from server with enabled Proximity Packets, looks like server has old PatPat Plugin/Mod installed. Automatically disabling Proximity Packets to avoid packet duplication...");
 			LOGGER.debug("--------------------------------------");

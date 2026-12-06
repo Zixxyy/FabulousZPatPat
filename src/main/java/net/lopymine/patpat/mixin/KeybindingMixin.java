@@ -1,6 +1,7 @@
 package net.lopymine.patpat.mixin;
 
 import net.lopymine.patpat.client.keybinding.*;
+import net.lopymine.patpat.emote.EmoteClient;
 import net.minecraft.client.KeyMapping;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,24 +21,31 @@ public class KeybindingMixin {
 
 	@Inject(at = @At("HEAD"), method = "click", cancellable = true)
 	private static void cancelClickForPatPatKeybinding(InputConstants.Key key, CallbackInfo ci) {
+		EmoteClient.onKeyAction(key, true);
 		PatPatKeybinding patKeybinding = PatPatClientKeybindingManager.getPatKeybinding();
 		if (patKeybinding == null) {
 			return;
 		}
-		if (patKeybinding.onKeyAction(key, true) && PatPatClientManager.canPat()) {
+		if ((patKeybinding.onKeyAction(key, true) && PatPatClientManager.canPat()) || EmoteClient.consumesClick(key)) {
 			ci.cancel();
 		}
 	}
 
 	@Inject(at = @At("HEAD"), method = "set", cancellable = true)
 	private static void processSetForPatPatKeybinding(InputConstants.Key key, boolean pressed, CallbackInfo ci) {
+		EmoteClient.onKeyAction(key, pressed);
 		PatPatKeybinding patKeybinding = PatPatClientKeybindingManager.getPatKeybinding();
 		if (patKeybinding == null) {
 			return;
 		}
-		if (patKeybinding.onKeyAction(key, pressed) && PatPatClientManager.canPat()) {
+		if ((patKeybinding.onKeyAction(key, pressed) && PatPatClientManager.canPat())
+				|| (pressed && EmoteClient.consumesClick(key))) {
 			ci.cancel();
 		}
 	}
 
+	@Inject(at = @At("HEAD"), method = "releaseAll")
+	private static void resetEmoteKeys(CallbackInfo ci) {
+		EmoteClient.releaseKeys();
+	}
 }

@@ -11,7 +11,6 @@ import com.mojang.blaze3d.platform.InputConstants.*;
 
 import net.lopymine.patpat.PatPat;
 import net.lopymine.patpat.client.config.PatPatClientConfig;
-import net.lopymine.patpat.client.manager.PatPatClientManager;
 
 import java.util.*;
 import org.jetbrains.annotations.NotNull;
@@ -103,16 +102,12 @@ public class PatPatKeybinding extends KeyMapping {
 		if (this.combination.onlyOneKey()) {
 			this.combination.set(key, pressed);
 			this.setDown(pressed);
-			if(!pressed){
-				PatPatClientManager.setPatCooldown(0);
-			}
 			return this.isDown();
 		}
 
 		if (!pressed) {
 			this.combination.set(key, false);
 			this.setDown(false);
-			PatPatClientManager.setPatCooldown(0);
 			return false;
 		}
 
@@ -148,6 +143,9 @@ public class PatPatKeybinding extends KeyMapping {
 
 	@NotNull
 	public Component getFullTranslatedKeyMessage() {
+		if (this.isDefault() && !this.isBinding()) {
+			return TextUtils.literal("Shift + Alt + ").append(this.combination.getKey().getDisplayName());
+		}
 		return this.combination.getCombinationLocalizedComponent(!this.isBinding());
 	}
 

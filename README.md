@@ -1,6 +1,6 @@
-[![Discord link to the "LopyMine's Project" discord server](https://cdn.modrinth.com/data/cached_images/21f178aff2b64844fefeaf94a3a3a418440fd43f.png)](https://discord.gg/NZzxdkrV4s) [![Github Link-Banner](https://cdn.modrinth.com/data/cached_images/d87060a9e4522786e45b4b54d10853a1b4a91b10.png)](https://github.com/LopyMine/PatPat) [![Support Link-Banner [Boosty]](https://cdn.modrinth.com/data/cached_images/dce91fef079649dee277c52a998fc068e745e99e.png)](https://boosty.to/lopymine/donate)
+# FabulousZPatPat
 
-[![CurseForge Link-Banner](https://cdn.modrinth.com/data/cached_images/c39affcb732c8b1a4fe189e79898c686da3d63e2.png)](https://www.curseforge.com/minecraft/mc-mods/patpat) [![Modrinth Link-Banner](https://cdn.modrinth.com/data/cached_images/9991553f6a20e5105b9b153b8d817bc3630c18a8.png)](https://modrinth.com/mod/patpat)
+Аддон к PatPat с поцелуями и пятюней. Автор аддона — **ZixxyZz**. [Страница проекта](https://zixxyy.github.io/Landing/)
 
 <img src="img/banner.webp" width="800px" alt="Banner"/>
 
@@ -46,3 +46,35 @@ All code of PatPat Mod and Plugin is open source. Anyone can read and verify it!
 | ------- | ------- |
 | Mod | [**Github**](https://github.com/LopyMine/PatPat) |
 | Plugin | [**Github**](https://github.com/LopyMine/PatPat-Plugin) |
+
+## ZPat · эмоции и громкость
+
+| Бинд | Действие |
+| --- | --- |
+| Shift + ПКМ | Тихий патпат. Наведи прицел на моба или игрока и удерживай около 0,1 секунды. |
+| Shift + Alt + ПКМ | Обычный патпат. |
+| Ctrl + Shift + ПКМ | Дружеский хлопок. Оба игрока смотрят друг на друга, зажимают комбинацию почти одновременно и отпускают её, когда полоска зарядки становится зелёной. |
+| Клавиша справа от L (`;` / `Ж`) | Поцелуй. Встань не дальше одного блока от другого игрока, наведи на него прицел и удерживай клавишу 3 секунды. Заряд видно по розовой полоске и движению пустой руки. В конце персонаж взмахивает рукой и звучит поцелуй. |
+
+В настройках управления в категории PatPat можно переназначить обычный патпат, `Gentle pat`, `High five` и `Kiss`. Если `Gentle pat` или `High five` не назначены, используются комбинации из таблицы.
+
+Для сетевых эмоций установи подходящий JAR и Fabric API на оба клиента. Есть отдельные сборки для Minecraft 1.21.11 и 26.1. ProxLib уже входит в JAR, серверная установка не нужна. Зайти на сервер можно и без мода. Если сервер или античит фильтрует сообщения ProxLib, сетевые эмоции могут не появиться. [Как работает ProxLib](https://modrinth.com/project/proxlib)
+
+Команды `/zpat practice` и `/zpat preview` требуют прав оператора уровня 2. В одиночном мире для них включи команды в настройках мира. Для тренировки введи `/zpat practice clap`, затем с пустой рукой держи **Ctrl + Shift + ПКМ** и отпускай комбинацию у конца зарядки в 2,2 секунды. Напарник попадает точно в цель, а игра показывает полученный тир и твоё отклонение в миллисекундах. Режим действует до выхода из мира или команды `/zpat practice off`.
+
+Для предпросмотра обоих звуков поцелуя используй `/zpat preview kiss send 1` и `/zpat preview kiss send 2` со стороны отправителя. Замени `send` на `receive`, чтобы увидеть след и услышать тот же звук со стороны получателя. `/zpat preview clap 1` — `/zpat preview clap 4` показывают картинку и проигрывают звук выбранного тира. Ранний отпуск после начала зарядки даёт тир 1, если тайминг не попадает в окно более высокого тира. Тир 4 срабатывает, если оба отпустили кнопки в пределах 220 мс от конца зарядки и разница между их результатами не превышает 220 мс.
+
+Громкость задаётся отдельно на каждом клиенте и сохраняется между запусками. Диапазон от 0 до 100, где 0 выключает звук эмоции. Например, `/zpat all 70` меняет все четыре настройки, а `/zpat safe 25` меняет только тихий патпат. Остальные команды — `/zpat pat 100`, `/zpat kiss 60` и `/zpat clap 80`.
+
+Обычный патпат (Shift + Alt + ПКМ) виден игрокам со стандартным PatPat. Если на сервере есть PatPat или его плагин, поглаживания идут через сервер. В остальных случаях игроку со стандартным PatPat нужен включённый ProxLib для этого сервера.
+
+### Свои звуки и след поцелуя
+
+Пути ниже считаются от [папки ресурсов мода](src/main/resources/assets/patpat). Можно править исходники и пересобрать мод или повторить структуру `assets/patpat/` внутри ресурспака.
+
+- След поцелуя лежит в `textures/emotes/kiss/mark.png`. Каждый след появляется у получателя в случайном месте и под случайным углом. Несколько следов видны одновременно, и каждый держится 8,5 секунды. Чат, инвентарь и меню паузы отображаются под следами.
+- В `sounds/kiss/` лежат два OGG, из которых Minecraft случайно выбирает один при воспроизведении события `kiss/kiss`. Чтобы добавить свой, положи файл рядом и допиши его путь в массив `sounds` в [sounds.json](src/main/resources/assets/patpat/sounds.json).
+- Картинки хлопка лежат в `textures/emotes/clap/1.png` — `4.png`, звуки в `sounds/clap/1.ogg` — `4.ogg`. Тир задаёт номер файла. Картинка держится в центре экрана около 1,5 секунды. В ресурспаке добавь `"replace": true` к событию, если хочешь полностью заменить стандартный звук.
+- Для обычного патпата добавь OGG, например `sounds/pat/extra.ogg`, и допиши `"patpat:pat/extra"` в массив события `patpat`. Minecraft будет выбирать этот звук вместе с исходными.
+
+Логика тихого патпата, поцелуя и хлопка находится в отдельных папках [emote/safe](src/main/java/net/lopymine/patpat/emote/safe), [emote/kiss](src/main/java/net/lopymine/patpat/emote/kiss) и [emote/clap](src/main/java/net/lopymine/patpat/emote/clap). Пороги качества и длительность зарядки можно менять в [ClapTiming.java](src/main/java/net/lopymine/patpat/emote/clap/ClapTiming.java).

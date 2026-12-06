@@ -57,6 +57,11 @@ repositories {
 
 dependencies {
 	if (fabric) {
+		def proximity = prop("dep.proxlib")
+		if (proximity != "unknown") {
+			include("maven.modrinth:proxlib:${proximity}")
+		}
+
 		def fpa = prop("build.fabric-permissions-api")
 		if (fpa != "unknown") {
 			mossyInclude(mossyImplementation("me.lucko:fabric-permissions-api:${fpa}")){
@@ -214,6 +219,13 @@ tasks.register("submodulesUpdate", Exec) {
 
 jar {
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+	if (archiveExtension.getOrNull() == "jar") {
+		def loader = project.name.split("-", 2)[0]
+		archiveVersion.set("${stonecutter.current.version}+${loader}-${prop('data.mod_version')}")
+	}
 }
 
 def modId = prop("data.mod_id")

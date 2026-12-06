@@ -30,7 +30,7 @@ import net.lopymine.patpat.entity.PatEntity;
 import net.lopymine.patpat.extension.VertexConsumerExtension;
 
 import java.util.Queue;
-import java.util.concurrent.ConcurrentLinkedQueue;
+import java.util.concurrent.ArrayBlockingQueue;
 import org.jetbrains.annotations.Nullable;
 //? if <=1.19.2 {
 /*import com.mojang.math.Quaternion;
@@ -47,8 +47,8 @@ import org.joml.Quaternionf;
 @ExtensionMethod(VertexConsumerExtension.class)
 public class PatPatClientRenderer {
 
-	private static final Queue<PacketPat> serverPats = new ConcurrentLinkedQueue<>();
-	private static final Queue<PacketPat> clientPats = new ConcurrentLinkedQueue<>();
+	private static final Queue<PacketPat> serverPats = new ArrayBlockingQueue<>(128);
+	private static final Queue<PacketPat> clientPats = new ArrayBlockingQueue<>(16);
 
 	public static void registerServerPacket(PacketPat packet) {
 		serverPats.offer(packet);
@@ -72,6 +72,11 @@ public class PatPatClientRenderer {
 		}
 	}
 
+	public static void clearPendingPats() {
+		serverPats.clear();
+		clientPats.clear();
+	}
+
 	public static void register() {
 		//? if <=1.21.8 {
 		/*ClientMultiLoader.getInstance().registerAfterEntitiesRenderer((source, stack) -> {
@@ -87,7 +92,7 @@ public class PatPatClientRenderer {
 
 			PacketPat packet;
 			if (!frozen) {
-				while ((packet = serverPats.poll()) != null) {
+				for (int i = 0; i < 16 && (packet = serverPats.poll()) != null; i++) {
 					LivingEntity pattedEntity = packet.pattedEntity();
 					PlayerConfig playerConfig = packet.playerConfig();
 					PatEntity patEntity = PatPatClientManager.pat(pattedEntity, playerConfig);
@@ -105,7 +110,16 @@ public class PatPatClientRenderer {
 				LivingEntity pattedEntity = packet.pattedEntity();
 				PlayerConfig playerConfig = packet.playerConfig();
 
-				ClientMultiLoader.getInstance().sendPacketToServer(PatPatClientPacketManager.getPatPacket(pattedEntity));
+				var patPacket = PatPatClientPacketManager.getPatPacket(pattedEntity);
+				//? if fabric && >=1.20.5 {
+				if (net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.canSend(patPacket.type())) {
+					ClientMultiLoader.getInstance().sendPacketToServer(patPacket);
+				} else {
+					PatPatClientProxLibPacketManager.onPat(pattedEntity.getId());
+				}
+				//?} else {
+				/*ClientMultiLoader.getInstance().sendPacketToServer(patPacket);
+				*///?}
 				PatEntity patEntity = PatPatClientManager.pat(pattedEntity, playerConfig);
 
 				PatPatClientStatsConfig statsConfig = PatPatClientStatsConfig.getInstance();
@@ -121,7 +135,9 @@ public class PatPatClientRenderer {
 
 				ReplayModCompat.onPat(pattedEntity.getId(), player.getId());
 				FlashbackCompat.onPat(pattedEntity.getId(), player.getId());
-				PatPatClientProxLibPacketManager.onPat(pattedEntity.getId());
+				//? if !(fabric && >=1.20.5) {
+				/*PatPatClientProxLibPacketManager.onPat(pattedEntity.getId());
+				*///?}
 
 				if (config.getSoundsConfig().isSoundsEnabled()) {
 					PatPatClientSoundManager.playSound(patEntity, player, config.getSoundsConfig().getSoundsVolume());

@@ -3,11 +3,13 @@ package net.lopymine.patpat.client.packet;
 import net.lopymine.patpat.compat.LoadedMods;
 import net.lopymine.patpat.compat.flashback.FlashbackManager;
 import net.lopymine.patpat.compat.replaymod.ReplayModManager;
+import net.lopymine.patpat.emote.EmoteReach;
 import net.lopymine.patpat.logger.PatLogger;
 import net.lopymine.patpat.client.PatPatClient;
 import java.io.*;
 import net.lopymine.patpat.packet.s2c.PatEntityS2CPacketV2;
 import net.minecraft.client.Minecraft;
+import net.minecraft.world.entity.LivingEntity;
 
 public class PatPatClientProxLibPacketManager {
 
@@ -17,29 +19,44 @@ public class PatPatClientProxLibPacketManager {
 
 	public static void register() {
 		//? if proxlib {
-		/*if (!LoadedMods.PROX_LIB_MOD_LOADED) {
+		if (!LoadedMods.PROX_LIB_MOD_LOADED) {
 			return;
 		}
 		me.enderkill98.proxlib.client.ProxLib.addHandlerFor(me.enderkill98.proxlib.ProxPacketIdentifier.of(PAT_PAT_PACKETS_ID, 0), (entity, id, data) -> {
-			LOGGER.debug("Received proximity packet, ProxLib enabled: {}", PatPatClientProxLibManager.isEnabled());
-			if (!PatPatClientProxLibManager.isEnabled()) {
+			boolean replay = FlashbackManager.isInReplay() || ReplayModManager.isInReplay();
+			if (data.length == 0 || data.length > 5
+					|| !canUsePatChannel() && !(replay && PatPatClientProxLibManager.isEnabled())) {
 				return;
 			}
 			try {
 				int pattedEntityId = decodeProxyPatPacket(data);
-				int whoPattedId = entity.getId();
-
-				PatPatClientPacketManager.handlePatting(new PatEntityS2CPacketV2(pattedEntityId, whoPattedId), FlashbackManager.isInReplay() || ReplayModManager.isInReplay());
+				if (!replay) {
+					var level = Minecraft.getInstance().level;
+					if (level == null || level.getEntity(entity.getId()) != entity
+							|| !(level.getEntity(pattedEntityId) instanceof LivingEntity target)
+							|| !EmoteReach.contains(entity, target)) {
+						return;
+					}
+				}
+				PatPatClientPacketManager.handlePatting(new PatEntityS2CPacketV2(pattedEntityId, entity.getId()), replay);
 			} catch (Exception e) {
 				LOGGER.debug("Failed to handle proximity packet from player: {}, packet id: {}, data: {}", entity.getName().getString(), id, data, e);
 			}
 		});
+		//?}
+	}
+
+	private static boolean canUsePatChannel() {
+		//? if fabric && >=1.20.5 {
+		return PatPatClientProxLibManager.canUsePatFallback();
+		//?} else {
+		/*return PatPatClientProxLibManager.isEnabled();
 		*///?}
 	}
 
 	public static void onPat(int pattedEntityId) {
 		//? if proxlib {
-		/*if (!PatPatClientProxLibManager.isEnabled()) {
+		if (!canUsePatChannel()) {
 			LOGGER.debug("Trying to make proximity pat, but proximity packets disabled!");
 			return;
 		}
@@ -54,13 +71,16 @@ public class PatPatClientProxLibPacketManager {
 		} catch (Exception e) {
 			LOGGER.debug("Failed to send proximity packet, patted entity: {}, packet id: {}, data: {}", pattedEntityId, PAT_PAT_PACKETS_ID, e);
 		}
-		*///?}
+		//?}
 	}
 
 	private static int decodeProxyPatPacket(byte[] data) throws IOException {
 		ByteArrayInputStream array = new ByteArrayInputStream(data);
 		DataInput input = new DataInputStream(array);
 		int pattedEntityId = readVarInt(input);
+		if (array.available() != 0) {
+			throw new IOException("Unexpected bytes after entity id");
+		}
 		array.close();
 		return pattedEntityId;
 	}

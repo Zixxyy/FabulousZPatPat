@@ -80,18 +80,18 @@ public class FabricServerModLoader implements IServerModLoader {
 			//? if >=1.20.5 {
 			if (registrationSide == PacketRegistrationSide.C2S || registrationSide == PacketRegistrationSide.BOTH) {
 				//? if >=26.1 {
-				var play = PayloadTypeRegistry.serverboundPlay();
-				//?} else {
-				/*var play = PayloadTypeRegistry.playC2S();
-				 *///?}
+				/*var play = PayloadTypeRegistry.serverboundPlay();
+				*///?} else {
+				var play = PayloadTypeRegistry.playC2S();
+				 //?}
 				play.register(type.getPacketId(), type.getCodec());
 			}
 			if (registrationSide == PacketRegistrationSide.S2C || registrationSide == PacketRegistrationSide.BOTH) {
 				//? if >=26.1 {
-				var play = PayloadTypeRegistry.clientboundPlay();
-				//?} else {
-				/*var play = PayloadTypeRegistry.playS2C();
-				 *///?}
+				/*var play = PayloadTypeRegistry.clientboundPlay();
+				*///?} else {
+				var play = PayloadTypeRegistry.playS2C();
+				 //?}
 				play.register(type.getPacketId(), type.getCodec());
 			}
 			//?}
@@ -131,6 +131,11 @@ public class FabricServerModLoader implements IServerModLoader {
 			 *///?}
 		} else {
 			//? if >=1.19.4 {
+			//? if >=1.20.5 {
+			if (!ServerPlayNetworking.canSend(player, packet.type())) {
+				return;
+			}
+			//?}
 			ServerPlayNetworking.send(player, packet);
 			//?} else {
 			/*ServerPlayNetworking.send(player, id, buf);

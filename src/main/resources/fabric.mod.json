@@ -8,22 +8,17 @@
 		"${mod_authors}"
 	],
 	"contact": {
-		"homepage": "https://modrinth.com/mod/${mod_id}",
-		"sources": "https://github.com/${github_mod_author}/${mod_id}",
-		"issues": "https://github.com/${github_mod_author}/${mod_id}/issues"
+		"homepage": "https://zixxyy.github.io/Landing/"
 	},
 	"license": "${mod_license}",
 	"icon": "icon.png",
-	"environment": "${fabric_trick_side}",
+	"environment": "client",
 	"entrypoints": {
 		"main": [
 			"net.lopymine.patpat.entrypoint.impl.fabric.FabricCommonEntrypoint"
 		],
 		"client": [
 			"net.lopymine.patpat.entrypoint.impl.fabric.FabricClientEntrypoint"
-		],
-		"server": [
-			"net.lopymine.patpat.entrypoint.impl.fabric.FabricDedicatedEntrypoint"
 		],
 		"modmenu": [
 			"net.lopymine.patpat.modmenu.integration.PatPatModMenuIntegration"
@@ -51,7 +46,7 @@
 			"Balojan, Abc's Noob": "Tiếng Việt (Việt Nam) (44%)",
 			"Gallium, Matt TCL": "Français (France) (28%)",
 			"Léa": "Fränggisch (Franggn) (30%)",
-			"Mia": "Slovenčina (Slovensko) (100%)"
+			"Mia": "Slovenčina (Slovensko) (100%)",
 			"hectorg22": "Português (Brasil) (23%)",
 			"okunamayanad": "Türkçe (Türkiye) (23%)",
 			"Valdemras “a game” Chacha": "Lietuvių (Lietuva) (21%)",
@@ -60,13 +55,9 @@
 		},
 		"modmenu": {
 			"links": {
-				"modmenu.discord": "https://discord.gg/NZzxdkrV4s",
-				"modmenu.curseforge": "https://www.curseforge.com/minecraft/mc-mods/${mod_id}",
-				"modmenu.modrinth": "https://modrinth.com/mod/${mod_id}",
-				"Weblate": "https://weblate.nik51.name/projects/${mod_id}"
+				"modmenu.website": "https://zixxyy.github.io/Landing/"
 			},
-
-			"update_checker": true
+			"update_checker": false
 		}
 	}
 }

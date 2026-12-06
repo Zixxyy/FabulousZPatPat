@@ -21,6 +21,7 @@ public abstract class MinecraftClientMixin {
 		if (--tick >= 0) {
 			PatPatClientManager.setPatCooldown(tick);
 		}
+		net.lopymine.patpat.emote.EmoteClient.tick();
 		PatPatTestClientAgent.onClientTick();
 	}
 

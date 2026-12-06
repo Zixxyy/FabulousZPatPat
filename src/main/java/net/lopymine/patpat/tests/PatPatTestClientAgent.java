@@ -45,7 +45,7 @@ public class PatPatTestClientAgent {
 	private static final int ROW_HEIGHT = 20;
 
 	//? if >=26.1 {
-	private static final String[] WORLD_SETUP_COMMANDS = {
+	/*private static final String[] WORLD_SETUP_COMMANDS = {
 			"gamerule advance_time false",
 			"gamerule advance_weather false",
 			"gamerule spawn_mobs false",
@@ -55,8 +55,8 @@ public class PatPatTestClientAgent {
 			"time set noon",
 			"weather clear"
 	};
-	//?} else {
-	/*private static final String[] WORLD_SETUP_COMMANDS = {
+	*///?} else {
+	private static final String[] WORLD_SETUP_COMMANDS = {
 			"gamerule doDaylightCycle false",
 			"gamerule doWeatherCycle false",
 			"gamerule doMobSpawning false",
@@ -66,7 +66,7 @@ public class PatPatTestClientAgent {
 			"time set noon",
 			"weather clear"
 	};
-	*///?}
+	//?}
 
 	private static PatPatTestAgent agent;
 	private static PatPatTestRequest current;
@@ -259,15 +259,15 @@ public class PatPatTestClientAgent {
 
 	private static net.minecraft.world.level.LevelSettings createLevelSettings(String name) {
 		//? if >=26.1 {
-		return new net.minecraft.world.level.LevelSettings(
+		/*return new net.minecraft.world.level.LevelSettings(
 				name,
 				net.minecraft.world.level.GameType.CREATIVE,
 				new net.minecraft.world.level.LevelSettings.DifficultySettings(net.minecraft.world.Difficulty.PEACEFUL, false, true),
 				true,
 				net.minecraft.world.level.WorldDataConfiguration.DEFAULT
 		);
-		//?} elif >=1.21.11 {
-		/*return new net.minecraft.world.level.LevelSettings(
+		*///?} elif >=1.21.11 {
+		return new net.minecraft.world.level.LevelSettings(
 				name,
 				net.minecraft.world.level.GameType.CREATIVE,
 				false,
@@ -276,7 +276,7 @@ public class PatPatTestClientAgent {
 				new net.minecraft.world.level.gamerules.GameRules(net.minecraft.world.level.WorldDataConfiguration.DEFAULT.enabledFeatures()),
 				net.minecraft.world.level.WorldDataConfiguration.DEFAULT
 		);
-		*///?} elif >=1.21.4 {
+		//?} elif >=1.21.4 {
 		/*return new net.minecraft.world.level.LevelSettings(
 				name,
 				net.minecraft.world.level.GameType.CREATIVE,
@@ -706,17 +706,12 @@ public class PatPatTestClientAgent {
 	}
 
 	private static BooleanSupplier pat(Minecraft minecraft, String target) {
-		PatPatKeybinding keybinding = PatPatClientKeybindingManager.getPatKeybinding();
-		keybinding.setKey(keybinding.getDefaultKey());
-
-		KeybindingCombination combination = PatPatKeybinding.DEFAULT_COMBINATION;
-		InputConstants.Key attributeKey = combination.getAttributeKey();
-		InputConstants.Key key = combination.getKey();
-
-		if (attributeKey != null) {
-			keybinding.onKeyAction(attributeKey, true);
-		}
-		keybinding.onKeyAction(key, true);
+		InputConstants.Key shift = InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_LEFT_SHIFT);
+		InputConstants.Key alt = InputConstants.Type.KEYSYM.getOrCreate(GLFW.GLFW_KEY_LEFT_ALT);
+		InputConstants.Key mouse = InputConstants.Type.MOUSE.getOrCreate(GLFW.GLFW_MOUSE_BUTTON_RIGHT);
+		KeyMapping.set(shift, true);
+		KeyMapping.set(alt, true);
+		KeyMapping.set(mouse, true);
 
 		return () -> {
 			UUID uuid = findEntityUuid(minecraft, target);
@@ -726,10 +721,9 @@ public class PatPatTestClientAgent {
 				return false;
 			}
 
-			if (attributeKey != null) {
-				keybinding.onKeyAction(attributeKey, false);
-			}
-			keybinding.onKeyAction(key, false);
+			KeyMapping.set(mouse, false);
+			KeyMapping.set(alt, false);
+			KeyMapping.set(shift, false);
 
 			if (!patted) {
 				throw new IllegalStateException("Pat was not registered on the sender for " + target);

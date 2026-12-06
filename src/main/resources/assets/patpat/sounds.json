@@ -13,5 +13,57 @@
 			"patpat:lopi2",
 			"patpat:lopi3"
 		]
+	},
+	"safe/pat": {
+		"sounds": [
+			{
+				"name": "minecraft:block.wool.step",
+				"type": "event"
+			}
+		]
+	},
+	"kiss/kiss": {
+		"sounds": [
+			"patpat:kiss/1",
+			"patpat:kiss/2"
+		]
+	},
+	"clap/charge": {
+		"sounds": [
+			{
+				"name": "minecraft:block.note_block.hat",
+				"type": "event"
+			}
+		]
+	},
+	"clap/weak": {
+		"sounds": [
+			"patpat:clap/1"
+		]
+	},
+	"clap/good": {
+		"sounds": [
+			"patpat:clap/2"
+		]
+	},
+	"clap/great": {
+		"sounds": [
+			"patpat:clap/3"
+		]
+	},
+	"clap/legendary": {
+		"sounds": [
+			"patpat:clap/4"
+		]
+	},
+	"kiss/sample_1": {
+		"sounds": [
+			"patpat:kiss/1"
+		]
+	},
+	"kiss/sample_2": {
+		"sounds": [
+			"patpat:kiss/2"
+		]
 	}
 }

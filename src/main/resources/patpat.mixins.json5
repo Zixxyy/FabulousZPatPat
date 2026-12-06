@@ -15,6 +15,13 @@
 		/*? if <1.19.3*/
 		//"ScreenMixin",
 		"MinecraftClientMixin",
+		//? if >=1.20.1 {
+		"EmoteHudMixin",
+		"EmoteHandMixin",
+		//?}
+		//? if >=1.21.11 {
+		"EmoteScreenMixin",
+		//?}
 		"CameraMixin",
 		"AbstractClientPlayerEntityMixin",
 		"KeyEntryMixin",

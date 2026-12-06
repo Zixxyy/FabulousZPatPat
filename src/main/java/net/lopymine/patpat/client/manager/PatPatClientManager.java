@@ -51,7 +51,17 @@ public class PatPatClientManager {
 	}
 
 	public static void tickEntities() {
-		PAT_ENTITIES.forEach((uuid, patEntity) -> patEntity.tick());
+		if (PAT_ENTITIES.isEmpty()) {
+			return;
+		}
+		var iterator = PAT_ENTITIES.values().iterator();
+		while (iterator.hasNext()) {
+			PatEntity patEntity = iterator.next();
+			patEntity.tick();
+			if (patEntity.getEntity().isRemoved() || expired(patEntity, 0F)) {
+				iterator.remove();
+			}
+		}
 	}
 
 	public static void removePatEntity(@NotNull LivingEntity entity) {
@@ -118,7 +128,7 @@ public class PatPatClientManager {
 			return;
 		}
 
-		if (!patKeybinding.isDown()) {
+		if (!net.lopymine.patpat.emote.EmoteClient.normalPatDown()) {
 			return;
 		}
 
@@ -162,7 +172,7 @@ public class PatPatClientManager {
 		if (patKeybinding == null) {
 			return false;
 		}
-		if (!patKeybinding.isDown()) {
+		if (!net.lopymine.patpat.emote.EmoteClient.normalPatDown()) {
 			return false;
 		}
 		return getPatEntityFromHitResult() != null;

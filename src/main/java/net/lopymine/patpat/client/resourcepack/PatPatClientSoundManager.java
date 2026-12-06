@@ -45,6 +45,10 @@ public class PatPatClientSoundManager {
 	}
 
 	public static void playSound(PatEntity whoPatted, Player pattedEntity, double volume) {
+		volume *= net.lopymine.patpat.emote.EmoteVolume.PAT.multiplier();
+		if (volume <= 0) {
+			return;
+		}
 		ClientLevel world = Minecraft.getInstance().level;
 		if (world == null) {
 			return;
@@ -63,10 +67,10 @@ public class PatPatClientSoundManager {
 				soundConfig.getVolume() * (float) volume,
 				Mth.nextFloat(
 						//? if >=26.1 {
-						world.getRandom(),
-						//?} else {
-						/*world.random,
-						 *///?}
+						/*world.getRandom(),
+						*///?} else {
+						world.random,
+						 //?}
 						soundConfig.getMinPitch(),
 						soundConfig.getMaxPitch()
 				));

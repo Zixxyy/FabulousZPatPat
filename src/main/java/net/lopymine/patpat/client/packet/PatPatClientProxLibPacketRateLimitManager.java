@@ -11,6 +11,7 @@ public class PatPatClientProxLibPacketRateLimitManager {
 		throw new IllegalStateException("Manager class");
 	}
 
+	private static final int MAX_PACKETS_PER_SECOND = 10;
 	private static int ticks;
 	private static int packetsSentPerSecond;
 
@@ -36,6 +37,7 @@ public class PatPatClientProxLibPacketRateLimitManager {
 	}
 
 	public static boolean isLimitExceeded() {
-		return PatPatClientProxLibPacketRateLimitManager.packetsSentPerSecond >= PatPatClientConfig.getInstance().getProximityPacketsConfig().getMaxPacketsPerSecond();
+		int configuredLimit = PatPatClientConfig.getInstance().getProximityPacketsConfig().getMaxPacketsPerSecond();
+		return packetsSentPerSecond >= Math.min(MAX_PACKETS_PER_SECOND, configuredLimit);
 	}
 }

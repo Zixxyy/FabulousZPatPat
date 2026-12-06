@@ -35,6 +35,7 @@ public class PatPatClient {
 		PatPatClientProxLibPacketManager.register();
 		PatPatClientRenderer.register();
 		PatPatClientKeybindingManager.register();
+		net.lopymine.patpat.emote.EmoteClient.registerKeys();
 		PatPatClientStatsConfig.registerSaveHooks();
 		PatPatTestClientAgent.register();
 
